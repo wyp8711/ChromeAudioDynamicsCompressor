@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>分頁音訊壓縮器 使用說明</title>
+<meta name="description" content="分頁音訊壓縮器（Tab Compressor）Chrome 擴充的安裝與操作說明：逐分頁套用 EQ 與動態範圍壓縮，讓對白清楚、爆音變小。">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="icon-128.png">
+<!--
+  ===== AdSense 程式碼 =====
+  AdSense 審核通過前後，把 AdSense 後台提供的那段 <script> 貼在這裡（取代下面整段註解內容），
+  並把 ca-pub-XXXXXXXXXXXXXXXX 換成你自己的發布商 ID：
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <img src="icon-128.png" alt="">
+    <div>
+      <h1>分頁音訊壓縮器</h1>
+      <p>逐分頁調整 EQ 與動態範圍，讓對白清楚、爆音變小。</p>
+    </div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#install">安裝</a>
+  <a href="#quick">快速上手</a>
+  <a href="#eq">EQ 等化器</a>
+  <a href="#comp">壓縮器</a>
+  <a href="#params">進階參數</a>
+  <a href="#limits">限制與常見問題</a>
+  <a href="#privacy">隱私</a>
+</div></nav>
+
+<main class="wrap">
+
+<h2 id="install">安裝</h2>
+<ol>
+  <li>需要 Chrome 116 或更新版本。</li>
+  <li>從 Chrome 線上應用程式商店安裝「分頁音訊壓縮器」。</li>
+  <li>建議把擴充圖示釘選在工具列：點右上角拼圖圖示，再點「分頁音訊壓縮器」旁的圖釘。</li>
+</ol>
+
+<h2 id="quick">快速上手</h2>
+<ol>
+  <li>打開有聲音的分頁，例如影片或直播。</li>
+  <li>點工具列上的擴充圖示，打開右上角的開關。</li>
+  <li>圖示上出現綠色「ON」，代表這個分頁已開啟壓縮。</li>
+  <li>從「EQ 等化器」與「壓縮預設」各選一組；不確定就用「人聲」＋「對白增強」。</li>
+  <li>「壓縮量」條會即時跳動，代表聲音正在被壓縮。</li>
+</ol>
+<p>每個分頁的開關與設定都是<strong>各自獨立</strong>的。要在另一個分頁使用，請切到那個分頁再點一次擴充圖示開啟。關閉分頁時會自動停止。</p>
+
+<div class="ad-slot" aria-label="廣告">
+  <span class="ad-label">廣告</span>
+  <div class="ad-placeholder">廣告版位（尚未啟用）</div>
+  <!--
+    AdSense 啟用後，把上面的 ad-placeholder 換成 AdSense 後台產生的廣告單元，例如：
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="1234567890" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  -->
+</div>
+
+<h2 id="eq">EQ 等化器</h2>
+<p>EQ 在壓縮器<strong>之前</strong>處理，先修整音色，再控制音量起伏。共有 5 段，每段可調 ±12 dB；雙擊滑桿可歸零。</p>
+<table>
+  <tr><th>預設</th><th>適合情境</th></tr>
+  <tr><td>平坦</td><td>不調整音色，只用壓縮器。</td></tr>
+  <tr><td>人聲</td><td>對白、Podcast、講座。壓低低頻雜音，加強 1–3 kHz 人聲清晰度。</td></tr>
+  <tr><td>低音增強</td><td>小喇叭或筆電聽音樂時補足低音。</td></tr>
+  <tr><td>高音清晰</td><td>聲音悶悶的時候。</td></tr>
+  <tr><td>音樂（V 型）</td><td>流行音樂、遊戲。低音與高音都稍微加強。</td></tr>
+  <tr><td>降低刺耳</td><td>齒音重、高頻刺耳的影片。</td></tr>
+</table>
+
+<h2 id="comp">壓縮器預設</h2>
+<table>
+  <tr><th>預設</th><th>效果</th></tr>
+  <tr><td>對白增強</td><td>中度壓縮，讓小聲的對白變清楚。</td></tr>
+  <tr><td>夜間模式</td><td>強烈壓縮，爆炸聲與對白音量接近，適合深夜小音量觀看。</td></tr>
+  <tr><td>輕度平衡</td><td>輕微壓縮，保留大部分動態，適合音樂。</td></tr>
+  <tr><td>防爆音</td><td>只壓住突然的大聲，其他時候幾乎不作用。</td></tr>
+</table>
+<p>處理順序：</p>
+<p class="chain">分頁聲音 → EQ（5 段）→ 壓縮器 → 補償增益 → 防破音限制器 → 喇叭</p>
+
+<h2 id="params">進階參數</h2>
+<table>
+  <tr><th>參數</th><th>說明</th></tr>
+  <tr><td>門檻 Threshold</td><td>音量超過這個值才開始壓縮。數值越低，壓縮越早發生。</td></tr>
+  <tr><td>比率 Ratio</td><td>超過門檻的部分要壓多少。4:1 代表超出 4 dB 只留下 1 dB。</td></tr>
+  <tr><td>膝部 Knee</td><td>門檻附近的過渡範圍。越大越自然、越小越明顯。</td></tr>
+  <tr><td>起始 Attack</td><td>聲音變大後多快開始壓縮。越短越能壓住瞬間爆音。</td></tr>
+  <tr><td>釋放 Release</td><td>聲音變小後多快停止壓縮。太短會有音量「抽動」感。</td></tr>
+  <tr><td>補償增益 Makeup</td><td>壓縮後把整體音量補回來。</td></tr>
+</table>
+<p>按「設為新分頁的預設值」後，之後新開啟的分頁會套用目前的設定。</p>
+
+<h2 id="limits">限制與常見問題</h2>
+<h3>為什麼每個分頁都要點一次？</h3>
+<p>Chrome 規定擴充必須在使用者點擊後才能擷取分頁聲音，所以無法自動對所有分頁生效。</p>
+<h3>為什麼有些頁面無法開啟？</h3>
+<p><code>chrome://</code> 開頭的頁面與 Chrome 線上應用程式商店無法擷取。若分頁正被其他程式擷取（例如視訊會議正在分享這個分頁），也會無法開啟。</p>
+<h3>開啟後分頁出現擷取提示？</h3>
+<p>這是 Chrome 的正常行為，表示擴充正在處理這個分頁的聲音。關掉開關後就會消失。</p>
+<h3>聲音破掉或太大聲？</h3>
+<p>把「補償增益」調低，或改用「輕度平衡」。</p>
+
+<div class="ad-slot" aria-label="廣告">
+  <span class="ad-label">廣告</span>
+  <div class="ad-placeholder">廣告版位（尚未啟用）</div>
+  <!-- 同上，AdSense 啟用後換成廣告單元 -->
+</div>
+
+<h2 id="privacy">隱私</h2>
+<p>擴充只在你的電腦上即時處理聲音，不會錄音、不會上傳任何音訊或瀏覽資料。本說明網站的廣告與 Cookie 使用方式請見<a href="privacy.html">隱私權政策</a>。</p>
+
+</main>
+<footer><div class="wrap">
+  分頁音訊壓縮器 · <a href="privacy.html">隱私權政策</a>
+</div></footer>
+</body>
+</html>

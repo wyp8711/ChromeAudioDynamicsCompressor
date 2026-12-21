@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>分頁音訊壓縮器</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="title">
+      <strong>分頁音訊壓縮器</strong>
+      <span id="tabTitle" class="tab-title"></span>
+    </div>
+    <label class="switch" title="在這個分頁開啟或關閉壓縮">
+      <input type="checkbox" id="enabled">
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <p id="error" class="error" hidden></p>
+
+  <section>
+    <label for="eqPreset">EQ 等化器（壓縮前）</label>
+    <select id="eqPreset"></select>
+    <div id="eqSliders" class="eq"></div>
+  </section>
+
+  <section>
+    <label for="preset">壓縮預設</label>
+    <select id="preset"></select>
+  </section>
+
+  <section class="meter">
+    <div class="meter-label"><span>壓縮量 (Gain reduction)</span><span id="grText">0.0 dB</span></div>
+    <div class="meter-bar"><div id="grBar"></div></div>
+  </section>
+
+  <details id="advanced">
+    <summary>進階參數</summary>
+    <div id="sliders"></div>
+    <button id="saveDefaults" type="button">設為新分頁的預設值</button>
+  </details>
+
+  <footer>
+    <div id="sponsor" class="sponsor" hidden>
+      <div class="ad-head"><span class="sponsor-label" id="sponsorLabel"></span><span class="ad-note">此為廣告區，請謹慎點選</span></div>
+      <a id="sponsorLink" href="#"></a>
+    </div>
+    <div class="footer-row">
+      <label class="small"><input type="checkbox" id="showSponsor"> 顯示廣告</label>
+      <a id="helpLink" class="small" href="#" hidden>使用說明</a>
+    </div>
+  </footer>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

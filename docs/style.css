@@ -1,0 +1,28 @@
+:root { --accent: #2e7d32; --muted: #666; --border: #ddd; --bg-soft: #f6f8f6; color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.75 system-ui, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; color: #1d1d1d; }
+header.hero { background: var(--accent); color: #fff; padding: 40px 20px; }
+header.hero .wrap { display: flex; gap: 20px; align-items: center; }
+header.hero img { width: 72px; height: 72px; border-radius: 16px; background: #fff2; }
+header.hero h1 { margin: 0; font-size: 28px; }
+header.hero p { margin: 4px 0 0; opacity: .9; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+nav.toc { background: var(--bg-soft); border-bottom: 1px solid var(--border); font-size: 14px; }
+nav.toc .wrap { display: flex; flex-wrap: wrap; gap: 4px 16px; padding-top: 10px; padding-bottom: 10px; }
+nav.toc a { color: var(--accent); text-decoration: none; }
+main { padding: 8px 0 40px; }
+h2 { margin-top: 40px; padding-bottom: 6px; border-bottom: 2px solid var(--accent); font-size: 22px; }
+h3 { margin-top: 24px; font-size: 18px; }
+ol li, ul li { margin: 4px 0; }
+code, kbd { background: #eee; border-radius: 4px; padding: 1px 5px; font-size: 14px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; margin: 12px 0; }
+th, td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: var(--bg-soft); }
+.note { background: #fff8e1; border-left: 4px solid #f9a825; padding: 10px 14px; border-radius: 4px; }
+.chain { font-family: ui-monospace, monospace; background: var(--bg-soft); padding: 10px 14px; border-radius: 6px; overflow-x: auto; }
+/* 廣告區：與內容明確區隔 */
+.ad-slot { margin: 32px 0; border: 1px dashed #bbb; border-radius: 6px; padding: 8px 10px 12px; background: #fafafa; }
+.ad-label { display: block; font-size: 12px; color: var(--muted); letter-spacing: .1em; margin-bottom: 6px; }
+.ad-placeholder { min-height: 90px; display: grid; place-items: center; color: #aaa; font-size: 13px; }
+footer { border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; padding: 20px 0 40px; }
+footer a { color: var(--muted); }
