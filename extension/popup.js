@@ -156,6 +156,7 @@ async function setupSponsor() {
       chrome.tabs.create({ url: data.url });
     });
     $('sponsor').hidden = !showSponsor;
+    $('showSponsorRow').hidden = false;
   } catch { /* 沒有贊助內容就不顯示 */ }
 }
 
