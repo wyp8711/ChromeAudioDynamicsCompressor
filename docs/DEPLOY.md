@@ -11,7 +11,7 @@
 
 ## 啟用 AdSense
 1. 申請 AdSense 並新增網站。
-2. 把 AdSense 給的 `<script>` 貼進 index.html 的 `<head>`（已預留註解位置）。
+2. AdSense 程式碼（ca-pub-9317329614948574）已放在 index.html 與 privacy.html 的 `<head>`。
 3. 審核通過後，在 AdSense 後台建立廣告單元，把 `ad-placeholder` 換成廣告單元程式碼。
 4. 更新 privacy.html 的聯絡信箱與生效日期。
 
