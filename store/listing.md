@@ -64,7 +64,7 @@ Requires Chrome 116+. Each tab must be enabled by clicking the toolbar icon (a C
 | 小型宣傳圖（選填，有填排序較前） | small-promo-tile-440x280.png | 440×280 |
 | 大型宣傳圖 Marquee（選填） | 未製作 | 1400×560，要被精選輪播才需要 |
 
-截圖中的開關「開啟」狀態與壓縮量是為了示意而擺設的畫面，介面本身是實際擴充的截圖。
+截圖 1–3 的開關「開啟」狀態與壓縮量是示意擺設，介面本身是實際擴充的截圖；截圖 4–5 是實際使用中的畫面（分頁標題已換成中性文字）。所有截圖與宣傳圖都是 24 位元 RGB PNG，無透明層；商店圖示保留透明留白。
 
 **網址**
 - 首頁網址：https://wyp8711.github.io/ChromeAudioDynamicsCompressor/
