@@ -34,3 +34,6 @@ figure.shot { margin: 16px 0 20px; }
 figure.shot img { display: block; max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 16px #0003; }
 figure.shot figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
 img.inline-shot { vertical-align: middle; margin: 0 4px; border-radius: 4px; box-shadow: 0 1px 4px #0003; }
+.install-btn { display: inline-block; margin-top: 10px; background: #fff; color: #1b5e20; font-weight: 700; padding: 8px 16px; border-radius: 8px; text-decoration: none; }
+.install-btn:hover { background: #e8f5e9; }
+.small-note { font-size: 14px; color: var(--muted); }
