@@ -19,6 +19,19 @@
 
   <p id="error" class="error" hidden></p>
 
+  <section class="mine">
+    <label for="userPreset">我的預設</label>
+    <div class="row-inline">
+      <select id="userPreset"><option value="">（尚未儲存）</option></select>
+      <button id="deleteUserPreset" type="button" class="small-btn" title="刪除選取的預設" disabled>刪除</button>
+    </div>
+    <div class="row-inline">
+      <input id="userPresetName" type="text" maxlength="20" placeholder="替目前設定命名，例如：晚上追劇">
+      <button id="saveUserPreset" type="button" class="small-btn">儲存</button>
+    </div>
+    <p id="userPresetMsg" class="small hint" hidden></p>
+  </section>
+
   <section>
     <label for="eqPreset">EQ 等化器（壓縮前）</label>
     <select id="eqPreset"></select>

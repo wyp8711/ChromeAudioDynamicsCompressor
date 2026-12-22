@@ -1,4 +1,4 @@
-# Chrome Web Store 上架資料：分頁音訊壓縮器 1.1.0
+# Chrome Web Store 上架資料：分頁音訊壓縮器 1.2.0
 
 上傳檔案：把 `extension/` 資料夾的內容壓成 zip（`manifest.json` 要在 zip 根目錄）
 
@@ -24,6 +24,7 @@
 • 動態範圍壓縮：5 組預設（對白增強、夜間模式、輕度平衡、防爆音、直播增強），也可自行調整門檻、比率、膝部、起始、釋放與補償增益。
 • 5 段 EQ：在壓縮前先修整音色，內建平坦、人聲、低音增強、高音清晰、音樂（V 型）、降低刺耳、直播增強 7 組預設。
 • 即時顯示壓縮量，並內建防破音限制器。
+• 「我的預設」：把喜歡的 EQ 與壓縮設定命名儲存，之後一鍵套用。
 • 可把目前設定存成新分頁的預設值。
 
 使用方式
@@ -50,6 +51,7 @@ Dialogue too quiet and explosions too loud? Tab Compressor balances the audio of
 • Per-tab on/off: enable it only where you need it; other tabs are untouched.
 • Dynamic range compression with 5 presets (Dialogue, Night mode, Gentle, Anti-clip, Live stream) plus adjustable threshold, ratio, knee, attack, release and makeup gain.
 • 5-band EQ before the compressor, with 7 presets (Flat, Voice, Bass boost, Treble, Music V-shape, Soften, Live stream).
+• Save your own named presets (EQ + compression) and apply them in one click.
 • Live gain-reduction meter and a built-in safety limiter.
 
 Privacy: all audio is processed locally in real time. Nothing is recorded or uploaded, and no browsing data is collected.
@@ -88,7 +90,7 @@ Applies real-time equalization and dynamic range compression to the audio of tab
 |---|---|
 | tabCapture | 擷取使用者點擊擴充後所指定分頁的音訊串流，以便即時套用 EQ 與壓縮後再播放。只擷取音訊，不擷取畫面，不錄音、不上傳。 / Captures the audio stream of the tab the user enables, so EQ and compression can be applied in real time before playback. Audio only; nothing is recorded or uploaded. |
 | offscreen | 在 offscreen document 中執行 Web Audio 處理（擷取後的音訊需在文件環境中處理，service worker 無法使用 Web Audio）。 / Runs the Web Audio processing graph in an offscreen document, since service workers cannot use Web Audio or getUserMedia. |
-| storage | 儲存使用者選擇的預設參數與各分頁的開關狀態，只存在本機瀏覽器。 / Stores the user's preset settings and per-tab on/off state locally. |
+| storage | 儲存使用者的預設參數、使用者命名儲存的自訂預設，以及各分頁的開關狀態，只存在本機瀏覽器。 / Stores the user's default settings, user-named custom presets and per-tab on/off state locally. |
 | activeTab | 使用者點擊擴充圖示時，取得目前分頁的擷取權限（tabCapture 只允許對已授予 activeTab 的分頁取得串流）。 / Grants access to the current tab when the user clicks the toolbar icon; tabCapture requires activeTab on the target tab. |
 
 **遠端程式碼（Remote code）**：選「No, I am not using remote code」。所有 JS 都打包在擴充內。
@@ -111,7 +113,7 @@ Applies real-time equalization and dynamic range compression to the audio of tab
 ---
 
 ## 4. 之後若在 popup 啟用廣告
-1.1.0 的上架包已把 popup 廣告版位關閉（`sponsor.json` 的 `enabled: false`），所以這次不需要揭露廣告。日後要開啟時：
+1.2.0 的上架包已把 popup 廣告版位關閉（`sponsor.json` 的 `enabled: false`），所以這次不需要揭露廣告。日後要開啟時：
 1. 把 `sponsor.json` 改成實際內容並設 `enabled: true`。
 2. 在詳細說明加上：「本擴充的設定視窗底部可能顯示一則標示為『廣告』的內容，可隨時在設定中關閉。」
 3. 更新隱私權政策，並重新送審。

@@ -1,5 +1,5 @@
 import { HELP_URL } from './config.js';
-import { PRESETS, RANGES, presetSettings, EQ_BANDS, EQ_PRESETS, EQ_RANGE, eqPresetSettings, defaultSettings } from './presets.js';
+import { PRESETS, RANGES, presetSettings, EQ_BANDS, EQ_PRESETS, EQ_RANGE, eqPresetSettings, defaultSettings, clampSettings, USER_PRESET_LIMIT, USER_PRESET_NAME_MAX } from './presets.js';
 
 const $ = (id) => document.getElementById(id);
 let tabId = null;
@@ -107,7 +107,9 @@ function render() {
 
 // ---- 動作 ----
 let pushTimer = null;
-function pushSettings() {
+function pushSettings({ keepUserPreset = false } = {}) {
+  if (!keepUserPreset) $('userPreset').value = '';
+  updateDeleteButton();
   if (!state.enabled) return;
   clearTimeout(pushTimer);
   pushTimer = setTimeout(() => send('update', { settings: state.settings }), 30);
@@ -160,6 +162,78 @@ async function setupSponsor() {
   } catch { /* 沒有贊助內容就不顯示 */ }
 }
 
+// ---- 我的預設（存在 storage.local，只在本機）----
+let userPresets = {};
+
+async function loadUserPresets() {
+  const { userPresets: saved = {} } = await chrome.storage.local.get('userPresets');
+  userPresets = saved && typeof saved === 'object' ? saved : {};
+  const sel = $('userPreset');
+  const current = sel.value;
+  sel.replaceChildren();
+  const names = Object.keys(userPresets).sort((a, b) => a.localeCompare(b, 'zh-Hant'));
+  const ph = document.createElement('option');
+  ph.value = '';
+  ph.textContent = names.length ? '選擇已儲存的設定…' : '（尚未儲存）';
+  sel.append(ph);
+  for (const name of names) {
+    const o = document.createElement('option');
+    o.value = name; o.textContent = name;
+    sel.append(o);
+  }
+  sel.value = names.includes(current) ? current : '';
+  updateDeleteButton();
+}
+
+function updateDeleteButton() {
+  $('deleteUserPreset').disabled = !$('userPreset').value;
+}
+
+let msgTimer = null;
+function userMsg(text) {
+  const el = $('userPresetMsg');
+  el.textContent = text; el.hidden = !text;
+  clearTimeout(msgTimer);
+  if (text) msgTimer = setTimeout(() => { el.hidden = true; }, 2500);
+}
+
+function setupUserPresets() {
+  loadUserPresets();
+  $('userPreset').addEventListener('change', (e) => {
+    const p = userPresets[e.target.value];
+    updateDeleteButton();
+    if (!p) return;
+    state.settings = clampSettings(p);
+    render();
+    pushSettings({ keepUserPreset: true });
+  });
+  $('saveUserPreset').addEventListener('click', async () => {
+    const name = $('userPresetName').value.trim().slice(0, USER_PRESET_NAME_MAX);
+    if (!name) { userMsg('請先輸入名稱。'); $('userPresetName').focus(); return; }
+    const exists = Object.hasOwn(userPresets, name);
+    if (!exists && Object.keys(userPresets).length >= USER_PRESET_LIMIT) {
+      userMsg(`最多只能儲存 ${USER_PRESET_LIMIT} 組，請先刪除不用的。`); return;
+    }
+    userPresets = { ...userPresets, [name]: clampSettings(state.settings) };
+    await chrome.storage.local.set({ userPresets });
+    await loadUserPresets();
+    $('userPreset').value = name;
+    updateDeleteButton();
+    $('userPresetName').value = '';
+    userMsg(exists ? `已更新「${name}」` : `已儲存「${name}」`);
+  });
+  $('userPresetName').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('saveUserPreset').click(); });
+  $('deleteUserPreset').addEventListener('click', async () => {
+    const name = $('userPreset').value;
+    if (!name) return;
+    const { [name]: _removed, ...rest } = userPresets;
+    userPresets = rest;
+    await chrome.storage.local.set({ userPresets });
+    await loadUserPresets();
+    userMsg(`已刪除「${name}」`);
+  });
+}
+
 async function init() {
   buildSelect('preset', PRESETS);
   buildSelect('eqPreset', EQ_PRESETS);
@@ -193,6 +267,7 @@ async function init() {
     setTimeout(() => ($('saveDefaults').textContent = '設為新分頁的預設值'), 1200);
   });
   setupSponsor();
+  setupUserPresets();
   if (/^https:\/\//.test(HELP_URL)) {
     $('helpLink').hidden = false;
     $('helpLink').addEventListener('click', (e) => { e.preventDefault(); chrome.tabs.create({ url: HELP_URL }); });

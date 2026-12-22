@@ -35,3 +35,9 @@ footer { border-top: 1px solid #8884; margin-top: 10px; padding-top: 8px; }
 .ad-note { font-size: 10px; color: var(--muted); }
 .footer-row { display: flex; justify-content: space-between; align-items: center; }
 .footer-row a { color: var(--muted); }
+
+.mine { border: 1px solid #8884; border-radius: 6px; padding: 8px; }
+.row-inline { display: flex; gap: 6px; margin-top: 4px; }
+.row-inline select, .row-inline input { flex: 1; min-width: 0; padding: 4px; font: inherit; }
+.small-btn { width: auto; flex: none; padding: 4px 10px; }
+.hint { margin: 4px 0 0; }
