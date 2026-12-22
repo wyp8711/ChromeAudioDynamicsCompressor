@@ -21,7 +21,13 @@
     </div>
   </div>
 </header>
-
+<nav class="site-nav"><div class="wrap">
+  <a href="index.html" aria-current="page">使用說明</a>
+  <a href="compression.html">壓縮原理</a>
+  <a href="eq-guide.html">EQ 頻段指南</a>
+  <a href="scenarios.html">情境設定</a>
+  <a href="privacy.html">隱私權政策</a>
+</div></nav>
 <nav class="toc"><div class="wrap">
   <a href="#install">安裝</a>
   <a href="#quick">快速上手</a>
@@ -51,15 +57,6 @@
 </ol>
 <p>每個分頁的開關與設定都是<strong>各自獨立</strong>的。要在另一個分頁使用，請切到那個分頁再點一次擴充圖示開啟。關閉分頁時會自動停止。</p>
 
-<div class="ad-slot" aria-label="廣告">
-  <span class="ad-label">廣告</span>
-  <div class="ad-placeholder">廣告版位（尚未啟用）</div>
-  <!--
-    AdSense 啟用後，把上面的 ad-placeholder 換成 AdSense 後台產生的廣告單元，例如：
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="1234567890" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-  -->
-</div>
 
 <h2 id="eq">EQ 等化器</h2>
 <p>EQ 在壓縮器<strong>之前</strong>處理，先修整音色，再控制音量起伏。共有 5 段，每段可調 ±12 dB；雙擊滑桿可歸零。</p>
@@ -106,18 +103,20 @@
 <h3>聲音破掉或太大聲？</h3>
 <p>把「補償增益」調低，或改用「輕度平衡」。</p>
 
-<div class="ad-slot" aria-label="廣告">
-  <span class="ad-label">廣告</span>
-  <div class="ad-placeholder">廣告版位（尚未啟用）</div>
-  <!-- 同上，AdSense 啟用後換成廣告單元 -->
-</div>
+
+<h2 id="more">延伸閱讀</h2>
+<ul>
+  <li><a href="compression.html">動態範圍壓縮是什麼？用一個數字例子看懂門檻與比率</a></li>
+  <li><a href="eq-guide.html">EQ 頻段指南：80 Hz 到 10 kHz 各自影響什麼聲音</a></li>
+  <li><a href="scenarios.html">情境設定建議：深夜看片、Podcast、音樂、遊戲怎麼調</a></li>
+</ul>
 
 <h2 id="privacy">隱私</h2>
 <p>擴充只在你的電腦上即時處理聲音，不會錄音、不會上傳任何音訊或瀏覽資料。本說明網站的廣告與 Cookie 使用方式請見<a href="privacy.html">隱私權政策</a>。</p>
 
 </main>
 <footer><div class="wrap">
-  分頁音訊壓縮器 · <a href="privacy.html">隱私權政策</a>
+  分頁音訊壓縮器 · <a href="https://github.com/wyp8711/ChromeAudioDynamicsCompressor">GitHub 原始碼</a> · <a href="privacy.html">隱私權政策</a>
 </div></footer>
 </body>
 </html>

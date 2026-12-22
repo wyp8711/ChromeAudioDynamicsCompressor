@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>情境設定建議｜分頁音訊壓縮器</title>
+<meta name="description" content="深夜看片、Podcast、音樂、遊戲直播、筆電喇叭等情境的 EQ 與壓縮設定建議，以及從預設出發自訂的步驟。">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="icon-128.png">
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9317329614948574"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <img src="icon-128.png" alt="">
+    <div>
+      <h1>情境設定建議</h1>
+      <p>深夜看片、Podcast、音樂、遊戲，各自怎麼調。</p>
+    </div>
+  </div>
+</header>
+<nav class="site-nav"><div class="wrap">
+  <a href="index.html">使用說明</a>
+  <a href="compression.html">壓縮原理</a>
+  <a href="eq-guide.html">EQ 頻段指南</a>
+  <a href="scenarios.html" aria-current="page">情境設定</a>
+  <a href="privacy.html">隱私權政策</a>
+</div></nav>
+<main class="wrap">
+
+<p>同一組設定不會適合所有內容。以下是幾種常見情境的起點設定，選好之後再依照實際聽感微調。所有設定都是「每個分頁各自獨立」，例如可以讓影片分頁用夜間模式、音樂分頁維持原音。</p>
+
+<h2>深夜看電影、影集</h2>
+<p><strong>建議：</strong>EQ「人聲」＋壓縮「夜間模式」</p>
+<p>夜間模式會把爆炸、配樂高潮等大聲段落壓得很低，再用 +10 dB 補償增益把對白拉上來。開啟後通常可以把系統音量調低一些。如果覺得聲音太扁、沒有起伏，改用「對白增強」。</p>
+
+<h2>Podcast、線上課程、講座</h2>
+<p><strong>建議：</strong>EQ「人聲」＋壓縮「對白增強」</p>
+<p>這類內容常有講者離麥克風忽遠忽近、或多位來賓音量不一的問題。中度壓縮可以讓音量比較一致。若講者聲音本來就偏尖，把 EQ 換成「降低刺耳」或手動把 3 kHz 降一點。</p>
+
+<h2>聽音樂</h2>
+<p><strong>建議：</strong>EQ「平坦」或「音樂（V 型）」＋壓縮「輕度平衡」，或直接關閉</p>
+<p>音樂本身經過混音與母帶處理，通常不需要強烈壓縮。「輕度平衡」適合在不同歌曲之間音量落差大時使用。古典樂、爵士等重視動態的音樂，建議關閉壓縮。</p>
+
+<h2>遊戲直播、短影音</h2>
+<p><strong>建議：</strong>EQ「平坦」＋壓縮「防爆音」</p>
+<p>防爆音只在突然出現很大的聲音（尖叫、音效、音樂突然變大）時才動作，平常幾乎不影響原音。適合邊工作邊開著、不想被突然的聲響嚇到的時候。</p>
+
+<h2>筆電內建喇叭</h2>
+<p><strong>建議：</strong>EQ「人聲」或「高音清晰」＋壓縮「對白增強」</p>
+<p>筆電喇叭通常很難重現低音，硬把低頻加大反而容易破音。與其使用「低音增強」，不如讓中高頻更清楚。如果還是想加低音，建議 80 Hz 不要超過 +3 dB，並觀察是否出現破音。</p>
+
+<h2>從預設出發自訂</h2>
+<ol>
+  <li>先選最接近的預設，播放一段同時有對白和大聲段落的內容。</li>
+  <li>看「壓縮量」橘色條：對白段落完全不動、但對白仍太小聲，就把<strong>門檻</strong>往下調。</li>
+  <li>大聲段落還是太大聲，把<strong>比率</strong>調高。</li>
+  <li>覺得音量有「抽動」感，把<strong>釋放</strong>調長一點。</li>
+  <li>最後用<strong>補償增益</strong>把整體音量調回舒適的大小。</li>
+  <li>滿意後按「設為新分頁的預設值」，之後新開的分頁就會套用這組設定。</li>
+</ol>
+<p>參數的詳細意義請看<a href="compression.html">壓縮原理</a>與<a href="eq-guide.html">EQ 頻段指南</a>。</p>
+
+</main>
+<footer><div class="wrap">
+  分頁音訊壓縮器 · <a href="https://github.com/wyp8711/ChromeAudioDynamicsCompressor">GitHub 原始碼</a> · <a href="privacy.html">隱私權政策</a>
+</div></footer>
+</body>
+</html>

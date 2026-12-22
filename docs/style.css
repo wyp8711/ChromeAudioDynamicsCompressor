@@ -26,3 +26,7 @@ th { background: var(--bg-soft); }
 .ad-placeholder { min-height: 90px; display: grid; place-items: center; color: #aaa; font-size: 13px; }
 footer { border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; padding: 20px 0 40px; }
 footer a { color: var(--muted); }
+nav.site-nav { background: #1b5e20; font-size: 15px; }
+nav.site-nav .wrap { display: flex; flex-wrap: wrap; gap: 4px 20px; padding-top: 8px; padding-bottom: 8px; }
+nav.site-nav a { color: #e8f5e9; text-decoration: none; }
+nav.site-nav a[aria-current="page"] { color: #fff; font-weight: 700; border-bottom: 2px solid #fff; }

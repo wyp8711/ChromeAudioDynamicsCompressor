@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EQ 頻段指南｜分頁音訊壓縮器</title>
+<meta name="description" content="說明 80 Hz、250 Hz、1 kHz、3 kHz、10 kHz 各頻段影響的聲音，為什麼先 EQ 再壓縮，以及內建 EQ 預設的設計。">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="icon-128.png">
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9317329614948574"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <img src="icon-128.png" alt="">
+    <div>
+      <h1>EQ 頻段指南</h1>
+      <p>80 Hz 到 10 kHz，各自影響什麼聲音。</p>
+    </div>
+  </div>
+</header>
+<nav class="site-nav"><div class="wrap">
+  <a href="index.html">使用說明</a>
+  <a href="compression.html">壓縮原理</a>
+  <a href="eq-guide.html" aria-current="page">EQ 頻段指南</a>
+  <a href="scenarios.html">情境設定</a>
+  <a href="privacy.html">隱私權政策</a>
+</div></nav>
+<main class="wrap">
+
+<p>EQ（等化器）用來調整不同頻率的音量，也就是改變聲音的「音色」。本擴充提供 5 段 EQ，每段可以加減 12 dB，並且放在壓縮器<strong>之前</strong>處理。這一頁說明每個頻段大致影響哪些聲音，以及為什麼要先 EQ 再壓縮。</p>
+
+<h2>兩種濾波器：架式與峰值</h2>
+<ul>
+  <li><strong>架式（shelf）</strong>：80 Hz 是低頻架式（low shelf），會一起調整 80 Hz 以下的所有低頻；10 kHz 是高頻架式（high shelf），會一起調整 10 kHz 以上的高頻。</li>
+  <li><strong>峰值（peaking）</strong>：250 Hz、1 kHz、3 kHz 是峰值濾波器，以該頻率為中心調整附近一段範圍（Q 值 1，頻寬約 1.4 個八度），離中心越遠影響越小。</li>
+</ul>
+
+<h2>五個頻段各自影響什麼</h2>
+<p>以下是一般聽感上的經驗描述，實際效果會因內容與喇叭、耳機而不同。</p>
+<table>
+  <tr><th>頻段</th><th>聽起來像</th><th>調高</th><th>調低</th></tr>
+  <tr><td>80 Hz（低頻架式）</td><td>低音、鼓的重量、爆炸的震撼感，也包含冷氣、風切等低頻雜音</td><td>更厚實、有震撼感；小喇叭可能因此破音</td><td>減少轟隆聲與低頻雜音，對白更乾淨</td></tr>
+  <tr><td>250 Hz</td><td>聲音的厚度與溫暖感</td><td>更飽滿，過多會「悶」、「混濁」</td><td>更清爽，過多會單薄</td></tr>
+  <tr><td>1 kHz</td><td>人聲與大部分樂器的主體</td><td>聲音往前、更突出，過多像透過電話</td><td>聲音往後退、較柔和</td></tr>
+  <tr><td>3 kHz</td><td>子音清晰度、人聲的「存在感」</td><td>對白更好分辨，過多會刺耳、容易疲勞</td><td>較柔和，過多會模糊</td></tr>
+  <tr><td>10 kHz（高頻架式）</td><td>空氣感、細節、齒音與背景嘶聲</td><td>更明亮、細節多，也會放大雜訊</td><td>較溫暖，減少嘶聲與刺耳感</td></tr>
+</table>
+<p>人耳對大約 2–5 kHz 的聲音最敏感，所以 3 kHz 只要動 2–3 dB 就很明顯；相反地，低頻常常要調比較多才聽得出差別。</p>
+
+<h2>為什麼要先 EQ 再壓縮？</h2>
+<p>壓縮器是看「音量」決定要壓多少，它不會分辨那是對白還是低音。如果影片有很重的低頻（例如背景音樂的鼓或爆炸的轟隆聲），壓縮器會被這些低頻觸發，連帶把同時出現的對白也壓小。先用 EQ 把不需要的低頻降下來，壓縮器就會主要對人聲的音量起伏作反應，對白會更穩定。這也是「人聲」EQ 預設把 80 Hz 降 6 dB 的原因。</p>
+
+<h2>內建 EQ 預設的設計</h2>
+<table>
+  <tr><th>預設</th><th>80 Hz</th><th>250 Hz</th><th>1 kHz</th><th>3 kHz</th><th>10 kHz</th><th>設計想法</th></tr>
+  <tr><td>平坦</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>不改變音色</td></tr>
+  <tr><td>人聲</td><td>-6</td><td>-2</td><td>+2</td><td>+4</td><td>+1</td><td>降低低頻與混濁感，強調人聲主體與清晰度</td></tr>
+  <tr><td>低音增強</td><td>+6</td><td>+2</td><td>0</td><td>0</td><td>0</td><td>補足筆電或小喇叭缺少的低音</td></tr>
+  <tr><td>高音清晰</td><td>0</td><td>0</td><td>0</td><td>+2</td><td>+5</td><td>聲音悶時增加明亮度</td></tr>
+  <tr><td>音樂（V 型）</td><td>+4</td><td>0</td><td>-1</td><td>+1</td><td>+3</td><td>低音與高音稍加強，流行音樂常見的聽感</td></tr>
+  <tr><td>降低刺耳</td><td>0</td><td>0</td><td>0</td><td>-3</td><td>-4</td><td>齒音重或高頻刺耳的錄音</td></tr>
+</table>
+
+<h2>自己調整的小技巧</h2>
+<ul>
+  <li><strong>先減再加</strong>：想讓對白清楚，先試著降低 80 Hz 和 250 Hz，常常比直接加 3 kHz 自然。</li>
+  <li><strong>小幅度調整</strong>：每次改 2–3 dB 就停下來聽，調到聽不出差別時再往回一點。</li>
+  <li><strong>注意總音量</strong>：大幅提高任何頻段都會讓整體變大聲，進到壓縮器後可能壓得更多，或碰到最後的限制器。</li>
+  <li><strong>雙擊歸零</strong>：在設定視窗中雙擊任一個 EQ 滑桿，可以讓該頻段回到 0。</li>
+</ul>
+
+</main>
+<footer><div class="wrap">
+  分頁音訊壓縮器 · <a href="https://github.com/wyp8711/ChromeAudioDynamicsCompressor">GitHub 原始碼</a> · <a href="privacy.html">隱私權政策</a>
+</div></footer>
+</body>
+</html>

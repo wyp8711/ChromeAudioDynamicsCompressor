@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>動態範圍壓縮是什麼？｜分頁音訊壓縮器</title>
+<meta name="description" content="用數字例子說明動態範圍壓縮的門檻、比率、膝部、起始、釋放與補償增益，以及如何判斷壓縮是否過度。">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="icon-128.png">
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9317329614948574"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <img src="icon-128.png" alt="">
+    <div>
+      <h1>動態範圍壓縮是什麼？</h1>
+      <p>用一個數字例子看懂門檻、比率與其他參數。</p>
+    </div>
+  </div>
+</header>
+<nav class="site-nav"><div class="wrap">
+  <a href="index.html">使用說明</a>
+  <a href="compression.html" aria-current="page">壓縮原理</a>
+  <a href="eq-guide.html">EQ 頻段指南</a>
+  <a href="scenarios.html">情境設定</a>
+  <a href="privacy.html">隱私權政策</a>
+</div></nav>
+<main class="wrap">
+
+<p>看電影時常遇到這種情況：為了聽清楚對白把音量調大，下一秒爆炸聲就嚇人一跳；把音量調小，對白又聽不見。原因在於影片的<strong>動態範圍</strong>很大，也就是最大聲和最小聲之間差距很大。動態範圍壓縮（Dynamic Range Compression）就是用來縮小這個差距的工具。</p>
+
+<h2>音量旋鈕和壓縮器有什麼不同？</h2>
+<p>音量旋鈕會把所有聲音<strong>等量</strong>放大或縮小，大聲和小聲的差距不變。壓縮器則只處理<strong>超過門檻</strong>的聲音，把它們壓低，小聲的部分維持原樣。壓縮後整體差距變小，再用「補償增益」把整體音量拉回來，結果就是小聲的對白變大聲、大聲的爆炸變小聲。</p>
+
+<h2>用一個數字例子看懂</h2>
+<p>假設門檻設在 -30 dB、比率 4:1，先不考慮膝部（knee 設 0）。比率 4:1 的意思是：輸入超過門檻 4 dB，輸出只超過 1 dB。</p>
+<table>
+  <tr><th>輸入音量</th><th>超過門檻</th><th>壓縮後超過</th><th>輸出音量</th><th>壓縮量</th></tr>
+  <tr><td>-40 dB（小聲對白）</td><td>0 dB</td><td>0 dB</td><td>-40 dB</td><td>0 dB</td></tr>
+  <tr><td>-30 dB</td><td>0 dB</td><td>0 dB</td><td>-30 dB</td><td>0 dB</td></tr>
+  <tr><td>-20 dB</td><td>10 dB</td><td>2.5 dB</td><td>-27.5 dB</td><td>7.5 dB</td></tr>
+  <tr><td>-10 dB</td><td>20 dB</td><td>5 dB</td><td>-25 dB</td><td>15 dB</td></tr>
+  <tr><td>0 dB（爆炸聲）</td><td>30 dB</td><td>7.5 dB</td><td>-22.5 dB</td><td>22.5 dB</td></tr>
+</table>
+<p>壓縮前，最小聲到最大聲相差 40 dB；壓縮後只差 17.5 dB。這時如果加上 +6 dB 的補償增益，對白會從 -40 dB 變成 -34 dB，爆炸聲則是 -16.5 dB，兩者都比原本更容易在同一個音量下聽。</p>
+<p class="note">表格是簡化的「硬膝」計算。實際上膝部大於 0 時，門檻附近會平滑過渡，壓縮量會比表格略少；起始與釋放時間也會讓壓縮量隨時間變化，而不是瞬間到位。</p>
+
+<h2>六個參數各自的作用</h2>
+<h3>門檻 Threshold</h3>
+<p>音量超過這個值才開始壓縮。門檻越低，越多聲音會被壓縮。想讓對白也被拉平，門檻要低到對白的音量附近；只想擋住爆音，門檻就設高一點。</p>
+<h3>比率 Ratio</h3>
+<p>超過門檻的部分要壓多少。2:1 到 4:1 算溫和，8:1 以上很強烈，20:1 接近限制器，幾乎不讓聲音超過門檻。</p>
+<h3>膝部 Knee</h3>
+<p>門檻附近的過渡範圍（單位 dB）。膝部越大，壓縮從門檻前後逐漸加入，聽起來越自然；膝部為 0 時，一超過門檻就立刻用完整比率壓縮。</p>
+<h3>起始 Attack</h3>
+<p>聲音突然變大後，壓縮器多快開始動作。在本擴充使用的 Web Audio 壓縮器中，它的定義是「把增益降低 10 dB 所需的時間」。起始越短，越能壓住槍聲、爆炸這類瞬間聲響；太短則可能讓鼓聲等打擊聲失去衝擊感。</p>
+<h3>釋放 Release</h3>
+<p>聲音變小後，壓縮器多快放開，定義是「把增益回升 10 dB 所需的時間」。釋放太短，音量會隨聲音起伏快速忽大忽小，聽起來像在「抽動」（pumping）；太長則爆音過後的對白會被壓小一段時間。</p>
+<h3>補償增益 Makeup</h3>
+<p>壓縮會讓整體變小聲，補償增益把它加回來。加太多會讓訊號接近 0 dB 而破音，所以本擴充在最後面放了一個門檻 -1 dB 的限制器作為保護；不過限制器頻繁動作時聲音也會變扁，補償增益仍以「剛好聽得清楚」為原則。</p>
+
+<h2>怎麼看「壓縮量」</h2>
+<p>設定視窗中的橘色條顯示目前壓縮器正在降低多少 dB。如果平常說話段落幾乎沒動、只有爆音時大幅跳動，代表設定偏向「防爆音」；如果對白段落也持續有幾 dB 的壓縮，代表正在拉平對白和背景的差距。橘色條長時間停在很大的數值，通常表示壓縮過度，聲音會變得扁平、缺乏起伏，可以把門檻調高或比率調低。</p>
+
+<h2>常見問題</h2>
+<h3>壓縮會讓音質變差嗎？</h3>
+<p>適度壓縮不會明顯損失音質，但壓縮越強，聲音的起伏越少。聽古典樂或注重動態的音樂時，建議用「輕度平衡」或直接關閉。</p>
+<h3>為什麼開了壓縮器，整體反而變小聲？</h3>
+<p>因為大聲的部分被壓低了。調高補償增益即可，或選擇本身已含補償增益的預設（例如「夜間模式」預設 +10 dB）。</p>
+
+</main>
+<footer><div class="wrap">
+  分頁音訊壓縮器 · <a href="https://github.com/wyp8711/ChromeAudioDynamicsCompressor">GitHub 原始碼</a> · <a href="privacy.html">隱私權政策</a>
+</div></footer>
+</body>
+</html>
