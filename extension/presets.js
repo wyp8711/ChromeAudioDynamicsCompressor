@@ -3,7 +3,8 @@ export const PRESETS = {
   dialog: { label: '對白增強', threshold: -30, knee: 10, ratio: 4, attack: 0.005, release: 0.2, makeup: 6 },
   night: { label: '夜間模式', threshold: -40, knee: 20, ratio: 8, attack: 0.003, release: 0.25, makeup: 10 },
   gentle: { label: '輕度平衡', threshold: -24, knee: 30, ratio: 3, attack: 0.01, release: 0.25, makeup: 3 },
-  limiter: { label: '防爆音', threshold: -10, knee: 0, ratio: 20, attack: 0.001, release: 0.1, makeup: 0 }
+  limiter: { label: '防爆音', threshold: -10, knee: 0, ratio: 20, attack: 0.001, release: 0.1, makeup: 0 },
+  stream: { label: '直播增強', threshold: -35, knee: 10, ratio: 15, attack: 0.005, release: 0.2, makeup: 6 }
 };
 export const DEFAULT_PRESET = 'dialog';
 
@@ -24,7 +25,8 @@ export const EQ_PRESETS = {
   bass: { label: '低音增強', gains: [6, 2, 0, 0, 0] },
   treble: { label: '高音清晰', gains: [0, 0, 0, 2, 5] },
   music: { label: '音樂（V 型）', gains: [4, 0, -1, 1, 3] },
-  soft: { label: '降低刺耳', gains: [0, 0, 0, -3, -4] }
+  soft: { label: '降低刺耳', gains: [0, 0, 0, -3, -4] },
+  stream: { label: '直播增強', gains: [-6, -2, 2, 4, -1.5] }
 };
 export const DEFAULT_EQ = 'flat';
 

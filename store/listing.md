@@ -1,4 +1,4 @@
-# Chrome Web Store 上架資料：分頁音訊壓縮器 1.0.0
+# Chrome Web Store 上架資料：分頁音訊壓縮器 1.1.0
 
 上傳檔案：把 `extension/` 資料夾的內容壓成 zip（`manifest.json` 要在 zip 根目錄）
 
@@ -21,8 +21,8 @@
 
 主要功能
 • 逐分頁開關：只在需要的分頁開啟，其他分頁不受影響；關閉分頁時自動停止。
-• 動態範圍壓縮：4 組預設（對白增強、夜間模式、輕度平衡、防爆音），也可自行調整門檻、比率、膝部、起始、釋放與補償增益。
-• 5 段 EQ：在壓縮前先修整音色，內建平坦、人聲、低音增強、高音清晰、音樂（V 型）、降低刺耳 6 組預設。
+• 動態範圍壓縮：5 組預設（對白增強、夜間模式、輕度平衡、防爆音、直播增強），也可自行調整門檻、比率、膝部、起始、釋放與補償增益。
+• 5 段 EQ：在壓縮前先修整音色，內建平坦、人聲、低音增強、高音清晰、音樂（V 型）、降低刺耳、直播增強 7 組預設。
 • 即時顯示壓縮量，並內建防破音限制器。
 • 可把目前設定存成新分頁的預設值。
 
@@ -48,8 +48,8 @@
 Dialogue too quiet and explosions too loud? Tab Compressor balances the audio of each tab in real time.
 
 • Per-tab on/off: enable it only where you need it; other tabs are untouched.
-• Dynamic range compression with 4 presets (Dialogue, Night mode, Gentle, Anti-clip) plus adjustable threshold, ratio, knee, attack, release and makeup gain.
-• 5-band EQ before the compressor, with 6 presets (Flat, Voice, Bass boost, Treble, Music V-shape, Soften).
+• Dynamic range compression with 5 presets (Dialogue, Night mode, Gentle, Anti-clip, Live stream) plus adjustable threshold, ratio, knee, attack, release and makeup gain.
+• 5-band EQ before the compressor, with 7 presets (Flat, Voice, Bass boost, Treble, Music V-shape, Soften, Live stream).
 • Live gain-reduction meter and a built-in safety limiter.
 
 Privacy: all audio is processed locally in real time. Nothing is recorded or uploaded, and no browsing data is collected.
@@ -111,7 +111,7 @@ Applies real-time equalization and dynamic range compression to the audio of tab
 ---
 
 ## 4. 之後若在 popup 啟用廣告
-1.0.0 的上架包已把 popup 廣告版位關閉（`sponsor.json` 的 `enabled: false`），所以這次不需要揭露廣告。日後要開啟時：
+1.1.0 的上架包已把 popup 廣告版位關閉（`sponsor.json` 的 `enabled: false`），所以這次不需要揭露廣告。日後要開啟時：
 1. 把 `sponsor.json` 改成實際內容並設 `enabled: true`。
 2. 在詳細說明加上：「本擴充的設定視窗底部可能顯示一則標示為『廣告』的內容，可隨時在設定中關閉。」
 3. 更新隱私權政策，並重新送審。
