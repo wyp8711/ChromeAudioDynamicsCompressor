@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>操作教學（實際畫面）｜分頁音訊壓縮器</title>
+<meta name="description" content="用分頁音訊壓縮器的實際畫面，一步步說明開啟、選擇 EQ 與壓縮預設、進階參數、儲存預設與錯誤排除。">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="icon-128.png">
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9317329614948574"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <img src="icon-128.png" alt="">
+    <div>
+      <h1>操作教學</h1>
+      <p>用實際畫面一步步看怎麼用。</p>
+    </div>
+  </div>
+</header>
+<nav class="site-nav"><div class="wrap">
+  <a href="index.html">使用說明</a>
+  <a href="tutorial.html" aria-current="page">操作教學</a>
+  <a href="compression.html">壓縮原理</a>
+  <a href="eq-guide.html">EQ 頻段指南</a>
+  <a href="scenarios.html">情境設定</a>
+  <a href="privacy.html">隱私權政策</a>
+</div></nav>
+<main class="wrap">
+<p>這一頁用擴充的實際畫面，一步步說明怎麼使用。第 2、4 步是在影音分頁實際開啟時的截圖；其餘是同一個設定視窗在未開啟狀態下的畫面。</p>
+
+<h2>1. 把擴充圖示釘選到工具列</h2>
+<p>安裝後，點 Chrome 右上角的拼圖圖示，在清單中找到「分頁音訊壓縮器」，點旁邊的圖釘。之後圖示會一直顯示在工具列上，方便每個分頁一鍵開啟。</p>
+
+<h2>2. 在要處理的分頁打開開關</h2>
+<figure class="shot">
+  <img src="img/real-enabled.png" alt="分頁音訊壓縮器開啟中的設定視窗，開關為綠色，壓縮量顯示 -7.3 dB" width="325" loading="lazy">
+  <figcaption>實際開啟時的畫面。開關變成綠色，「壓縮量」即時跳動（此時約 -7.3 dB）。標題下方的灰字是目前分頁的名稱，截圖中已換成中性文字。</figcaption>
+</figure>
+<ol>
+  <li>切到正在播放聲音的分頁。</li>
+  <li>點工具列上的擴充圖示，打開右上角的開關。</li>
+  <li>開關變綠、圖示上出現「ON」，代表這個分頁已開始處理。</li>
+</ol>
+<p>其他分頁不受影響。要在另一個分頁使用，請切過去再點一次圖示開啟。</p>
+
+<h2>3. 選擇 EQ 與壓縮預設</h2>
+<figure class="shot">
+  <img src="img/popup-presets.png" alt="設定視窗中 EQ 選擇人聲、壓縮預設選擇夜間模式" width="324" loading="lazy">
+  <figcaption>EQ 選「人聲」、壓縮選「夜間模式」的設定。EQ 滑桿上方的數字是各頻段的增減量（dB）。</figcaption>
+</figure>
+<p>EQ 與壓縮預設可以分開選。不確定怎麼搭配，先用「人聲」＋「對白增強」，或參考<a href="scenarios.html">情境設定建議</a>。手動拖動任何一個 EQ 滑桿，選單會自動變成「自訂」；雙擊滑桿可讓該頻段歸零。</p>
+
+<h2>4. 用進階參數微調</h2>
+<figure class="shot">
+  <img src="img/real-advanced.png" alt="展開進階參數後的設定視窗，顯示門檻、比率、膝部、起始、釋放與補償增益滑桿" width="340" loading="lazy">
+  <figcaption>實際使用中展開「進階參數」的畫面：人聲 EQ 搭配對白增強，門檻 -30 dB、比率 4:1。</figcaption>
+</figure>
+<p>點「進階參數」可以展開 6 個滑桿。拖動後會立即套用到目前分頁，不需要按儲存。每個參數的意義請看<a href="compression.html">壓縮原理</a>。</p>
+
+<h2>5. 把目前設定存成預設值</h2>
+<figure class="shot">
+  <img src="img/popup-save.png" alt="進階參數底部的設為新分頁的預設值按鈕，按下後顯示已儲存" width="324" loading="lazy">
+  <figcaption>按下「設為新分頁的預設值」後，按鈕會短暫顯示「已儲存 ✓」。</figcaption>
+</figure>
+<p>之後在其他分頁開啟時，會直接套用這組設定。已經開啟中的分頁維持各自的設定。</p>
+
+<h2>6. 出現紅色錯誤訊息時</h2>
+<figure class="shot">
+  <img src="img/popup-error.png" alt="設定視窗顯示紅色錯誤訊息：這個分頁無法擷取音訊" width="324" loading="lazy">
+  <figcaption>在無法擷取聲音的頁面上嘗試開啟時，會出現這則訊息，開關維持關閉。</figcaption>
+</figure>
+<ul>
+  <li><strong>chrome:// 開頭的頁面、Chrome 線上應用程式商店</strong>：Chrome 不允許擴充擷取這些頁面，請改在一般網頁上使用。</li>
+  <li><strong>一般網頁也出現這則訊息</strong>：關掉設定視窗，重新點一次擴充圖示再打開開關。</li>
+  <li><strong>出現「正被其他程式擷取」</strong>：例如視訊會議正在分享這個分頁，結束分享後再試。</li>
+</ul>
+
+<h2>7. 關閉</h2>
+<p>再點一次開關即可關閉，聲音會立刻恢復原樣。直接關掉分頁也會自動停止處理。</p>
+</main>
+<footer><div class="wrap">
+  分頁音訊壓縮器 · <a href="https://github.com/wyp8711/ChromeAudioDynamicsCompressor">GitHub 原始碼</a> · <a href="privacy.html">隱私權政策</a>
+</div></footer>
+</body>
+</html>

@@ -30,3 +30,6 @@ nav.site-nav { background: #1b5e20; font-size: 15px; }
 nav.site-nav .wrap { display: flex; flex-wrap: wrap; gap: 4px 20px; padding-top: 8px; padding-bottom: 8px; }
 nav.site-nav a { color: #e8f5e9; text-decoration: none; }
 nav.site-nav a[aria-current="page"] { color: #fff; font-weight: 700; border-bottom: 2px solid #fff; }
+figure.shot { margin: 16px 0 20px; }
+figure.shot img { display: block; max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 16px #0003; }
+figure.shot figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
